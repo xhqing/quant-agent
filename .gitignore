@@ -6,7 +6,6 @@ __pycache__/
 
 # 运行时数据与临时产物
 tmp/
-docs/
 artifacts/
 
 # 系统文件
