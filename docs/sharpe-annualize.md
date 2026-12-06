@@ -2,11 +2,11 @@
 
 ## 一、为什么需要年化
 
-样本夏普 $\hat{S}=\bar{X}/s$ 是「**每期**」的比率，它的数值随观测频率变化：同一支策略，按日算、按周算、按月算会得到三个不同的数字。不换算到统一尺度，不同频率、不同标的的夏普根本不可比。
+样本夏普 $\hat{S}=\bar{D}/s_D$ 是「**每期**」的比率，它的数值随观测频率变化：同一支策略，按日算、按周算、按月算会得到三个不同的数字。不换算到统一尺度，不同频率、不同标的的夏普根本不可比。
 
 年化的做法是把「每期」的比率换成「每年」的比率，标准定义是：
 
-$$\hat{S}_a=\frac{\text{年化超额收益}}{\text{年化波动率}}$$
+$$\hat{S}_a=\frac{\text{年化差分收益}}{\text{年化波动率}}$$
 
 其中「年化」的含义必须写清楚：**把 $n$ 期的样本统计量按「一年有 $P$ 期」的约定折算到一年**，而不是拿一年一条的年收益序列去算。
 
@@ -14,9 +14,9 @@ $$\hat{S}_a=\frac{\text{年化超额收益}}{\text{年化波动率}}$$
 
 | 符号 | 含义 |
 |---|---|
-| $X_t=R_t-R_f$ | 第 $t$ 期的超额收益（差分收益在基准取无风险利率时的特例） |
-| $\mu,\ \sigma$ | 每期超额收益的期望与标准差 |
-| $\hat{S}=\mu/\sigma$（样本版 $\bar X/s$） | 每期夏普 |
+| $D_t=R_t-B_t$ | 第 $t$ 期的差分收益（基准取无风险利率时即超额收益 $R_t-R_f$） |
+| $\mu,\ \sigma$ | 每期差分收益的期望与标准差 |
+| $\hat{S}=\mu/\sigma$（样本版 $\bar D/s_D$） | 每期夏普 |
 | $P$ | 一年包含的期数（日频 252、周频 52、月频 12） |
 | $n$ | 样本期数 |
 | $T=n/P$ | 样本覆盖的年数 |
@@ -30,11 +30,11 @@ $$\hat{S}_a=\frac{\text{年化超额收益}}{\text{年化波动率}}$$
 
 一年的收益是 $P$ 期收益的加总（先按算术收益，暂不计复利）：
 
-$$X_{\text{year}}=X_1+X_2+\cdots+X_P=\sum_{t=1}^{P}X_t$$
+$$D_{\text{year}}=D_1+D_2+\cdots+D_P=\sum_{t=1}^{P}D_t$$
 
 期望是线性算子，**这一步不需要任何独立性假设**：
 
-$$E[X_{\text{year}}]=\sum_{t=1}^{P}E[X_t]=P\mu$$
+$$E[D_{\text{year}}]=\sum_{t=1}^{P}E[D_t]=P\mu$$
 
 分子放大 $P$ 倍。
 
@@ -42,7 +42,7 @@ $$E[X_{\text{year}}]=\sum_{t=1}^{P}E[X_t]=P\mu$$
 
 若各期**不相关**、方差同为 $\sigma^2$，和的方差等于方差之和：
 
-$$\operatorname{Var}\!\left(\sum_{t=1}^{P}X_t\right)=\sum_{t=1}^{P}\operatorname{Var}(X_t)+\underbrace{2\sum_{i<j}\operatorname{Cov}(X_i,X_j)}_{=\,0\ \text{(不相关)}}=P\sigma^2$$
+$$\operatorname{Var}\!\left(\sum_{t=1}^{P}D_t\right)=\sum_{t=1}^{P}\operatorname{Var}(D_t)+\underbrace{2\sum_{i<j}\operatorname{Cov}(D_i,D_j)}_{=\,0\ \text{(不相关)}}=P\sigma^2$$
 
 开方：
 
@@ -52,7 +52,7 @@ $$\sigma_{\text{year}}=\sqrt{P}\,\sigma$$
 
 ### 2.3 第三步：两者相除，得到 $\sqrt{P}$ 缩放
 
-$$\hat{S}_a=\frac{E[X_{\text{year}}]}{\sigma_{\text{year}}}=\frac{P\mu}{\sqrt{P}\,\sigma}=\sqrt{P}\cdot\frac{\mu}{\sigma}=\sqrt{P}\,\hat{S}$$
+$$\hat{S}_a=\frac{E[D_{\text{year}}]}{\sigma_{\text{year}}}=\frac{P\mu}{\sqrt{P}\,\sigma}=\sqrt{P}\cdot\frac{\mu}{\sigma}=\sqrt{P}\,\hat{S}$$
 
 样本版写法完全相同：$\hat{S}_a=\sqrt{P}\,\hat{S}$<sup><a href="#1-sharpe-1994">[1]</a></sup>。各频率的换算因子：
 
@@ -96,11 +96,11 @@ $\hat{S}_a=\sqrt{P}\hat{S}$ 不是无条件恒等式，它在 2.2 节用掉了�
 
 若存在自相关，和的方差里多出协方差项：
 
-$$\operatorname{Var}\!\left(\sum_{t=1}^{P}X_t\right)=P\sigma^2+2\sigma^2\sum_{k=1}^{P-1}(P-k)\rho_k$$
+$$\operatorname{Var}\!\left(\sum_{t=1}^{P}D_t\right)=P\sigma^2+2\sigma^2\sum_{k=1}^{P-1}(P-k)\rho_k$$
 
 对平稳 AR(1)（滞后 $k$ 的自相关系数 $\rho_k=\rho^k$），$P$ 较大时近似为：
 
-$$\operatorname{Var}\!\left(\sum_{t=1}^{P}X_t\right)\approx P\sigma^2\cdot\frac{1+\rho}{1-\rho}$$
+$$\operatorname{Var}\!\left(\sum_{t=1}^{P}D_t\right)\approx P\sigma^2\cdot\frac{1+\rho}{1-\rho}$$
 
 于是真实的年化波动是 $\sqrt P\sigma\cdot\sqrt{\dfrac{1+\rho}{1-\rho}}$，而 $\sqrt P$ 口径给出的年化夏普偏差为：
 
@@ -122,7 +122,7 @@ $$1+R_{\text{year}}=\prod_{t=1}^{P}(1+R_t)$$
 
 取对数展开，几何（复利）年化收益与算术年化收益的一阶关系为：
 
-$$\ln(1+R_{\text{year}})\approx\sum_t X_t-\frac{1}{2}\sum_t X_t^2\ \Longrightarrow\ g\approx \mu P-\frac{\sigma_{\text{year}}^2}{2}$$
+$$\ln(1+R_{\text{year}})\approx\sum_t D_t-\frac{1}{2}\sum_t D_t^2\ \Longrightarrow\ g\approx \mu P-\frac{\sigma_{\text{year}}^2}{2}$$
 
 代入 2.4 的例子：$\mu P=12.6\%$、$\sigma_{\text{year}}=15.87\%$，复利拖累 $\sigma_{\text{year}}^2/2\approx1.26\%$，几何年化收益约 11.34%，对应的年化夏普 $11.34\%/15.87\%\approx0.714$，比 $\sqrt{252}$ 口径的 0.794 低约 10%。
 
@@ -134,13 +134,13 @@ $P=252$ 只是近似：一年实际交易日约 250~252 天（受节假日与年
 
 ### 3.4 补充：波动聚集
 
-即使各期不相关，波动率本身的时变性也会让 $\operatorname{Var}(\sum X_t)$ 不等于 $P\sigma^2$（无条件下它仍然成立，但条件方差不等，且极端行情下序列相关为负）。实务影响通常小于 3.1 的自相关，做严格的区间估计时应改用 HAC 标准误。
+即使各期不相关，波动率本身的时变性也会让 $\operatorname{Var}(\sum D_t)$ 不等于 $P\sigma^2$（无条件下它仍然成立，但条件方差不等，且极端行情下序列相关为负）。实务影响通常小于 3.1 的自相关，做严格的区间估计时应改用 HAC 标准误。
 
 ---
 
 ## 四、常见错误清单
 
-1. **用年化无风险利率直接减日收益**。日频超额收益要用 $R_f^{\text{daily}}=(1+R_f^{\text{annual}})^{1/252}-1$ 折算，直接减会让超额收益虚低（利率高时甚至为负）。
+1. **用年化无风险利率直接减日收益**。若基准取无风险利率（即把差分收益算成超额收益），日频要减的是日无风险利率 $R_f^{\text{daily}}=(1+R_f^{\text{annual}})^{1/252}-1$，不能拿年化利率直接减到日收益上（那样会让差分收益虚低，利率高时甚至为负）。
 2. **分子分母频率不一致**。年化收益配日波动、或日收益配年化波动，得到的数没有意义。
 3. **用复利年化收益配 $\sqrt P$ 年化波动**。见 3.2，两者口径不匹配，夏普会被低估。
 4. **把 $\hat S_a$ 当成「一年一条数据算的夏普」**。用年频序列直接算只有 $T$ 个样本，噪声极大；$\sqrt P$ 的作用正是借高频样本把估计精度提上来。
@@ -156,7 +156,7 @@ $P=252$ 只是近似：一年实际交易日约 250~252 天（受节假日与年
 
 - $\hat S_a$ 的数值与计算口径（算术 / 几何）
 - $P$（252 / 52 / 12）与 $n$（样本期数）、$T=n/P$
-- 超额收益所用的无风险利率来源与频率
+- 差分收益所用的基准（无风险利率 / 市场指数 / 其它参照组合）及其来源与频率
 - 是否做过自相关处理（HAC 标准误 / Newey–West 滞后阶数）
 
 对照检查：由 $\hat S_a=T^{-1/2}t$ 与 $t=\sqrt n\hat S$ 应能互相验算；两个方向算出的数对不上，说明 $P$、$n$、$T$ 有一处口径不一致。
