@@ -19,7 +19,7 @@ $$\hat{S} = \frac{\bar{X}}{s}$$
 这里有三个容易混淆的口径，先说明：
 
 1. **必须用超额收益**。夏普比率的分子是相对无风险利率的超额收益，t 检验的原假设也要针对同一个超额收益序列，两者口径一致才能对上。
-2. **样本标准差取 $n-1$，这是定义口径**。夏普比只有一种定义，其中的标准差就是样本标准差（分母 $n-1$）：Sharpe 本人给出的事后夏普计算式，就是「差分收益的均值 ÷ 差分收益的样本标准差」，示例公式为 `AVERAGE(C1:C60)/STDEV(C1:C60)`——Excel 的 `STDEV` 即除以 $n-1$ 的样本标准差（Sharpe, *The Sharpe Ratio*, Journal of Portfolio Management, 1994）。不存在除以 $n$ 的另一种夏普比定义；某些代码库默认用总体标准差（如 numpy 的 `ddof=0`），那算出来的是口径偏差、不是另一个定义。本文沿用 $n-1$ 口径；恒等式只在分子分母使用同一个 $\bar{X}$ 与同一个 $s$ 时严格成立。
+2. **样本标准差取 $n-1$，这是定义口径**。夏普比只有一种定义，其中的标准差就是样本标准差（分母 $n-1$）：Sharpe 本人给出的事后夏普计算式，就是「差分收益的均值 ÷ 差分收益的样本标准差」，示例公式为 `AVERAGE(C1:C60)/STDEV(C1:C60)`——Excel 的 `STDEV` 即除以 $n-1$ 的样本标准差<sup><a href="#ref-sharpe-1994">[1]</a></sup>。不存在除以 $n$ 的另一种夏普比定义；某些代码库默认用总体标准差（如 numpy 的 `ddof=0`），那算出来的是口径偏差、不是另一个定义。本文沿用 $n-1$ 口径；恒等式只在分子分母使用同一个 $\bar{X}$ 与同一个 $s$ 时严格成立。
 3. **本文只讨论「每期」口径**。上面的 $\hat{S}$ 是每期夏普，全文不做任何时间尺度换算；跨频率比较所需的年化口径不在本文范围内。
 
 ---
@@ -98,7 +98,7 @@ $$\boxed{\ \sqrt{n}\,\hat{S} \sim t_{n-1}\bigl(\delta = \sqrt{n}\,S\bigr)\ }$$
 
 ### 3.3 一个必须知道的偏差
 
-虽然 $\hat{S}$ 是 $S$ 的一致性估计，但在小样本下它是**有偏**的：当 $S \neq 0$ 时，$E[\hat{S}]$ 通常略大于 $S$（向上偏差），且样本量越小、真实夏普越高，偏差越明显。这是因为非中心 t 分布的期望不是简单的 $\delta/\sqrt{n}$ 关系。实务中比较不同期限的策略时，这个偏差会导致「短样本高夏普」被系统性高估，需要做偏差校正（经典讨论见本文末尾文献）。
+虽然 $\hat{S}$ 是 $S$ 的一致性估计，但在小样本下它是**有偏**的：当 $S \neq 0$ 时，$E[\hat{S}]$ 通常略大于 $S$（向上偏差），且样本量越小、真实夏普越高，偏差越明显。这是因为非中心 t 分布的期望不是简单的 $\delta/\sqrt{n}$ 关系。实务中比较不同期限的策略时，这个偏差会导致「短样本高夏普」被系统性高估，需要做偏差校正<sup><a href="#ref-lo-2002">[2]</a></sup>。
 
 ---
 
@@ -108,7 +108,7 @@ $$\boxed{\ \sqrt{n}\,\hat{S} \sim t_{n-1}\bigl(\delta = \sqrt{n}\,S\bigr)\ }$$
 
 ### 4.1 夏普比率的标准误（delta method 推导）
 
-在 iid 正态假设下，样本夏普 $\hat{S}$ 的渐近方差有一个经典结果。下面给出完整推导。
+在 iid 正态假设下，样本夏普 $\hat{S}$ 的渐近方差有一个经典结果<sup><a href="#ref-lo-2002">[2]</a></sup>。下面给出完整推导。
 
 记一阶、二阶原点矩 $\mu_1 = E[X]$，$\mu_2 = E[X^2]$，$\sigma^2 = \mu_2 - \mu_1^2$。样本矩为：
 
@@ -244,7 +244,7 @@ $$n > \left(\frac{1.645}{\hat{S}}\right)^2$$
 
 ## 参考文献
 
-1. Sharpe, William F. “The Sharpe Ratio.” *The Journal of Portfolio Management*, 1994, 21(1): 49–58. DOI: [10.3905/jpm.1994.409501](https://doi.org/10.3905/jpm.1994.409501). 作者官网重印版（全文）：<https://web.stanford.edu/~wfsharpe/art/sr/sr.htm>。
+1. <a id="ref-sharpe-1994" name="ref-sharpe-1994"></a>Sharpe, William F. “The Sharpe Ratio.” *The Journal of Portfolio Management*, 1994, 21(1): 49–58. DOI: [10.3905/jpm.1994.409501](https://doi.org/10.3905/jpm.1994.409501). 作者官网重印版（全文）：<https://web.stanford.edu/~wfsharpe/art/sr/sr.htm>。
    本文第 1 节的 $n-1$ 样本标准差口径与 $t=\hat{S}\sqrt{T}$ 的说法均出自此文；第 5.3 节引用的 `AVERAGE(C1:C60)/STDEV(C1:C60)` 也在这一篇。
-2. Lo, Andrew W. “The Statistics of Sharpe Ratios.” *Financial Analysts Journal*, 2002, 58(4): 36–52. DOI: [10.2469/faj.v58.n4.2453](https://doi.org/10.2469/faj.v58.n4.2453)。
+2. <a id="ref-lo-2002" name="ref-lo-2002"></a>Lo, Andrew W. “The Statistics of Sharpe Ratios.” *Financial Analysts Journal*, 2002, 58(4): 36–52. DOI: [10.2469/faj.v58.n4.2453](https://doi.org/10.2469/faj.v58.n4.2453)。
    本文第 3.3 节的小样本上偏与第 4.1 节的夏普标准误（delta method）依据此文。
