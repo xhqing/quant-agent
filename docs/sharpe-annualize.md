@@ -179,5 +179,4 @@ $P=252$ 只是近似：一年实际交易日约 250~252 天（受节假日与年
 
 ## 参考文献
 
-1. <a id="ref-sharpe-1994" name="ref-sharpe-1994"></a>Sharpe, William F. “The Sharpe Ratio.” *The Journal of Portfolio Management*, 1994, 21(1): 49–58. DOI: [10.3905/jpm.1994.409501](https://doi.org/10.3905/jpm.1994.409501). 作者官网重印版（全文）：<https://web.stanford.edu/~wfsharpe/art/sr/sr.htm>。
-   文中 “Time Dependence” 一节在「多期收益为各期之和、各期差分收益零自相关」的假设下给出 $S_T=\sqrt{T}\,S_1$，与本文 2.3 节结论一致；该节同时指出复利与实际自相关会让这个关系只是近似（对应本文 3.1、3.2）。
+<a id="ref-sharpe-1994" name="ref-sharpe-1994"></a>[1] Sharpe, William F. “The Sharpe Ratio.” *The Journal of Portfolio Management*, 1994, 21(1): 49–58. DOI: [10.3905/jpm.1994.409501](https://doi.org/10.3905/jpm.1994.409501). 作者官网重印版（全文）：<https://web.stanford.edu/~wfsharpe/art/sr/sr.htm>。文中 “Time Dependence” 一节在「多期收益为各期之和、各期差分收益零自相关」的假设下给出 $S_T=\sqrt{T}\,S_1$，与本文 2.3 节结论一致；该节同时指出复利与实际自相关会让这个关系只是近似（对应本文 3.1、3.2）。
