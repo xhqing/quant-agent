@@ -54,7 +54,7 @@ $$\sigma_{\text{year}}=\sqrt{P}\,\sigma$$
 
 $$\hat{S}_a=\frac{E[X_{\text{year}}]}{\sigma_{\text{year}}}=\frac{P\mu}{\sqrt{P}\,\sigma}=\sqrt{P}\cdot\frac{\mu}{\sigma}=\sqrt{P}\,\hat{S}$$
 
-样本版写法完全相同：$\hat{S}_a=\sqrt{P}\,\hat{S}$。各频率的换算因子：
+样本版写法完全相同：$\hat{S}_a=\sqrt{P}\,\hat{S}$<sup><a href="#ref-sharpe-1994">[1]</a></sup>。各频率的换算因子：
 
 | 频率 | $P$ | $\sqrt{P}$ |
 |---|---|---|
@@ -84,7 +84,7 @@ $$\hat{S}_a=\frac{12.6\%}{15.87\%}\approx 0.794$$
 
 $$t=\sqrt{n}\cdot\frac{\hat{S}_a}{\sqrt{P}}=\hat{S}_a\sqrt{\frac{n}{P}}=\hat{S}_a\sqrt{T}$$
 
-即「年化夏普乘以样本年数的平方根等于 t 值」。这一步没有额外的统计假设，纯粹是 2.3 节换算的代数后果。
+即「年化夏普乘以样本年数的平方根等于 t 值」<sup><a href="#ref-sharpe-1994">[1]</a></sup>。这一步没有额外的统计假设，纯粹是 2.3 节换算的代数后果。
 
 ---
 
@@ -179,5 +179,5 @@ $P=252$ 只是近似：一年实际交易日约 250~252 天（受节假日与年
 
 ## 参考文献
 
-1. Sharpe, William F. “The Sharpe Ratio.” *The Journal of Portfolio Management*, 1994, 21(1): 49–58. DOI: [10.3905/jpm.1994.409501](https://doi.org/10.3905/jpm.1994.409501). 作者官网重印版（全文）：<https://web.stanford.edu/~wfsharpe/art/sr/sr.htm>。
+1. <a id="ref-sharpe-1994" name="ref-sharpe-1994"></a>Sharpe, William F. “The Sharpe Ratio.” *The Journal of Portfolio Management*, 1994, 21(1): 49–58. DOI: [10.3905/jpm.1994.409501](https://doi.org/10.3905/jpm.1994.409501). 作者官网重印版（全文）：<https://web.stanford.edu/~wfsharpe/art/sr/sr.htm>。
    文中 “Time Dependence” 一节在「多期收益为各期之和、各期差分收益零自相关」的假设下给出 $S_T=\sqrt{T}\,S_1$，与本文 2.3 节结论一致；该节同时指出复利与实际自相关会让这个关系只是近似（对应本文 3.1、3.2）。
