@@ -244,7 +244,6 @@ $$n > \left(\frac{1.645}{\hat{S}}\right)^2$$
 
 ## 参考文献
 
-1. <a id="ref-sharpe-1994" name="ref-sharpe-1994"></a>Sharpe, William F. “The Sharpe Ratio.” *The Journal of Portfolio Management*, 1994, 21(1): 49–58. DOI: [10.3905/jpm.1994.409501](https://doi.org/10.3905/jpm.1994.409501). 作者官网重印版（全文）：<https://web.stanford.edu/~wfsharpe/art/sr/sr.htm>。
-   本文第 1 节的 $n-1$ 样本标准差口径与 $t=\hat{S}\sqrt{T}$ 的说法均出自此文。
-2. <a id="ref-lo-2002" name="ref-lo-2002"></a>Lo, Andrew W. “The Statistics of Sharpe Ratios.” *Financial Analysts Journal*, 2002, 58(4): 36–52. DOI: [10.2469/faj.v58.n4.2453](https://doi.org/10.2469/faj.v58.n4.2453)。
-   本文第 3.3 节的小样本上偏与第 4.1 节的夏普标准误（delta method）依据此文。
+<a id="ref-sharpe-1994" name="ref-sharpe-1994"></a>[1] Sharpe, William F. “The Sharpe Ratio.” *The Journal of Portfolio Management*, 1994, 21(1): 49–58. DOI: [10.3905/jpm.1994.409501](https://doi.org/10.3905/jpm.1994.409501). 作者官网重印版（全文）：<https://web.stanford.edu/~wfsharpe/art/sr/sr.htm>。本文第 1 节的 $n-1$ 样本标准差口径与 $t=\hat{S}\sqrt{T}$ 的说法均出自此文。
+
+<a id="ref-lo-2002" name="ref-lo-2002"></a>[2] Lo, Andrew W. “The Statistics of Sharpe Ratios.” *Financial Analysts Journal*, 2002, 58(4): 36–52. DOI: [10.2469/faj.v58.n4.2453](https://doi.org/10.2469/faj.v58.n4.2453)。本文第 3.3 节的小样本上偏与第 4.1 节的夏普标准误（delta method）依据此文。
