@@ -94,11 +94,11 @@ $\hat{S}_a=\sqrt{P}\hat{S}$ 不是无条件恒等式，它在 2.2 节用掉了�
 
 ### 3.1 前提一：各期不相关
 
-若存在自相关，和的方差里多出协方差项：
+若存在自相关，记滞后 $k$ 期的自相关系数为 $\rho_k$，和的方差里多出协方差项：
 
 $$\operatorname{Var}\!\left(\sum_{t=1}^{P}D_t\right)=P\sigma^2+2\sigma^2\sum_{k=1}^{P-1}(P-k)\rho_k$$
 
-对平稳 AR(1)（滞后 $k$ 的自相关系数 $\rho_k=\rho^k$），$P$ 较大时近似为：
+对平稳 AR(1)（$\rho_k=\rho^k$），$P$ 较大时近似为：
 
 $$\operatorname{Var}\!\left(\sum_{t=1}^{P}D_t\right)\approx P\sigma^2\cdot\frac{1+\rho}{1-\rho}$$
 

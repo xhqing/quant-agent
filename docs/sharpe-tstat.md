@@ -6,11 +6,11 @@
 
 ### 1.1 夏普比的定义：差分收益口径
 
-夏普比衡量的是「每单位风险的相对收益」。这里的「相对收益」在 Sharpe 的定义里就是**差分收益（differential return）**——基金收益与基准收益的逐期之差：
+夏普比衡量的是「每单位风险的相对收益」。这里的「相对收益」在 Sharpe 的定义里就是**差分收益（differential return）**——基金收益与基准收益的逐期之差。设策略在第 $t$ 期的收益为 $R_t$、同期基准的收益为 $B_t$，共 $n$ 期，差分收益记为 $D_t$：
 
 $$D_t = R_t - B_t,\qquad t = 1, 2, \ldots, n$$
 
-其中 $R_t$ 是基金（或策略）在第 $t$ 期的收益，$B_t$ 是同期基准的收益，共 $n$ 期。**Sharpe 的原定义并不把基准限定为无风险利率**——论文原文写的是「a benchmark portfolio or security」，即基准可以是无风险资产，也可以是任意参照组合<sup><a href="#1-sharpe-1994">[1]</a></sup>。比率本身只有一个：
+**Sharpe 的原定义并不把基准限定为无风险利率**——论文原文写的是「a benchmark portfolio or security」，即基准可以是无风险资产，也可以是任意参照组合<sup><a href="#1-sharpe-1994">[1]</a></sup>。比率本身只有一个：
 
 $$S = \frac{E[D_t]}{\sqrt{\operatorname{Var}(D_t)}}$$
 
@@ -42,11 +42,11 @@ $$\hat{S} = \frac{\bar{D}}{s_D}$$
 
 ### 2.1 检验什么
 
-考虑对「平均差分收益是否为零」做单样本 t 检验：
+记差分收益的总体均值为 $\mu=E[D_t]$、总体方差为 $\sigma^2=\operatorname{Var}(D_t)$（$\sigma$ 即总体标准差），考虑对「平均差分收益是否为零」做单样本 t 检验：
 
 $$H_0: \mu = 0 \qquad \text{vs} \qquad H_1: \mu \neq 0\ (\text{或}\ \mu > 0)$$
 
-其中 $\mu = E[D_t]$ 与 $\sigma$ 分别是差分收益的总体均值与总体标准差。注意 $\mu = 0$ 等价于总体夏普 $S = \mu/\sigma = 0$（假设 $\sigma>0$）。
+注意 $\mu = 0$ 等价于总体夏普 $S = \mu/\sigma = 0$（假设 $\sigma>0$）。
 
 t 统计量的定义是「估计值减去原假设值，再除以估计值的标准误」：
 
@@ -269,3 +269,5 @@ Lo, Andrew W. “The Statistics of Sharpe Ratios.” *Financial Analysts Journal
 ### [3] Goodwin (1998)
 
 Goodwin, Thomas H. “The Information Ratio.” *Financial Analysts Journal*, 1998, 54(4): 34–43. DOI: [10.2469/faj.v54.n4.2196](https://doi.org/10.2469/faj.v54.n4.2196)。本文第 1.1 节「夏普比是信息比率的特例、信息比率是更一般的度量」的说法依据此文。
+
+<!-- math-vars-ok: T,alpha,beta -->
