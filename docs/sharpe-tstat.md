@@ -46,7 +46,7 @@ $$\hat{S} = \frac{\bar{D}}{s_D}$$
 
 $$H_0: \mu = 0 \qquad \text{vs} \qquad H_1: \mu \neq 0\ (\text{或}\ \mu > 0)$$
 
-其中 $\mu = E[D_t]$ 与 $\sigma$ 分别是差分收益的总体均值与总体标准差。注意 $\mu = 0$ 等价于总体夏普 $S = \mu/\sigma = 0$（假设 $\sigma>0$）。
+其中 $\mu=E[D_t]$ 是差分收益的总体均值，$\sigma^2=\operatorname{Var}(D_t)$ 是它的总体方差，$\sigma$ 即总体标准差。注意 $\mu = 0$ 等价于总体夏普 $S = \mu/\sigma = 0$（假设 $\sigma>0$）。
 
 t 统计量的定义是「估计值减去原假设值，再除以估计值的标准误」：
 
