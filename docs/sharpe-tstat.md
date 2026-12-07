@@ -14,9 +14,11 @@ $$D_t = R_t - B_t,\qquad t = 1, 2, \ldots, n$$
 
 $$S = \frac{E[D_t]}{\sqrt{\operatorname{Var}(D_t)}}$$
 
+**夏普比是信息比率在「基准 = 无风险利率」时的特例**：此时主动收益退化为超额收益 $R_t-R_f$，跟踪误差退化为组合自身的标准差<sup><a href="#3-goodwin-1998">[3]</a></sup>。反过来说，把基准换成风险资产，同一个公式算出的就是信息比率——两者不是两套定义，而是同一形式在两个基准下的两个名字。
+
 顺带分清两个易混的词：**超额收益**专指减无风险利率的那部分（$R_t-R_f$），减市场基准得到的那部分叫主动收益（相对收益）；而 **alpha** 是经 $\beta$ 调整后的回归截距，既不是超额收益也不是主动收益。
 
-**全文的推导都直接建立在 $D_t$ 这个一般形式上**，结论对任意基准成立；基准取无风险利率时 $D_t$ 就是超额收益 $R_t-R_f$，属该结论的一个特例，不再单独推导。
+**全文的推导都直接建立在 $D_t$ 这个一般形式上**，结论对任意基准成立，因此下文不再区分基准种类。
 
 样本均值与样本标准差（分母取 $n-1$，即无偏样本方差）：
 
@@ -261,3 +263,7 @@ Sharpe, William F. “The Sharpe Ratio.” *The Journal of Portfolio Management*
 ### [2] Lo (2002)
 
 Lo, Andrew W. “The Statistics of Sharpe Ratios.” *Financial Analysts Journal*, 2002, 58(4): 36–52. DOI: [10.2469/faj.v58.n4.2453](https://doi.org/10.2469/faj.v58.n4.2453)。本文第 3.3 节的小样本上偏与第 4.1 节的夏普标准误（delta method）依据此文。
+
+### [3] Goodwin (1998)
+
+Goodwin, Thomas H. “The Information Ratio.” *Financial Analysts Journal*, 1998, 54(4): 34–43. DOI: [10.2469/faj.v54.n4.2196](https://doi.org/10.2469/faj.v54.n4.2196)。本文第 1.1 节「夏普比是信息比率的特例、信息比率是更一般的度量」的说法依据此文。
