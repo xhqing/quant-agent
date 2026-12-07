@@ -4,11 +4,11 @@
 
 看一个策略的平均收益，无法回答一个关键问题：**这些收益里，有多少只是承担市场风险换来的，有多少是真正多出来的本事？** 牛市里 β 高的组合自然赚得多，熊市里自然亏得多，这都不构成超额能力。
 
-市场模型把这个问题写成一条回归：
+设组合在第 $t$ 期的收益为 $R_{i,t}$、市场（基准）同期收益为 $R_{m,t}$、同期无风险利率为 $R_{f,t}$；记回归截距为 $\alpha$、对市场的敏感度为 $\beta$、残差为 $\varepsilon_t$（假设 $E[\varepsilon_t]=0$ 且与市场超额收益不相关）。市场模型把这个问题写成一条回归：
 
 $$R_{i,t} - R_{f,t} = \alpha + \beta\,(R_{m,t} - R_{f,t}) + \varepsilon_t$$
 
-其中 $R_{i,t}$ 是组合在第 $t$ 期的收益，$R_{m,t}$ 是市场（基准）同期收益，$R_{f,t}$ 是同期无风险利率，$\varepsilon_t$ 是残差（假设 $E[\varepsilon_t]=0$ 且与市场超额收益不相关）。**$\beta$ 与 $\alpha$ 就是这条回归的两个参数**：前者描述「跟着市场动多少」，后者描述「扣掉市场那部分之后还剩多少」。
+其中 $\beta$ 描述「跟着市场动多少」，$\alpha$ 描述「扣掉市场那部分之后还剩多少」——**这就是这条回归的两个参数**。
 
 ---
 
@@ -64,9 +64,9 @@ $$\hat\beta = \frac{\sum_{t=1}^{n}(x_t - \bar x)(y_t - \bar y)}{\sum_{t=1}^{n}(x
 
 ### 4.2 $\alpha$ 的显著性检验
 
-$\hat\alpha$ 是随机变量，其标准误为
+$\hat\alpha$ 是随机变量。记残差标准差的估计为 $\hat\sigma=\sqrt{\dfrac{1}{n-2}\sum_{t=1}^{n}\hat\varepsilon_t^2}$，则其标准误为
 
-$$SE(\hat\alpha) = \hat\sigma\sqrt{\frac{1}{n} + \frac{\bar x^2}{\sum_{t=1}^{n}(x_t - \bar x)^2}}, \qquad \hat\sigma^2 = \frac{1}{n-2}\sum_{t=1}^{n}\hat\varepsilon_t^2$$
+$$SE(\hat\alpha) = \hat\sigma\sqrt{\frac{1}{n} + \frac{\bar x^2}{\sum_{t=1}^{n}(x_t - \bar x)^2}}$$
 
 在原假设 $\alpha = 0$（无超额能力）下，
 
