@@ -66,6 +66,12 @@ $$\frac{\sqrt n\,\bar{D}}{\sigma}=\underbrace{\frac{\sqrt n\,\mu}{\sigma}}_{\lam
 
 $$t=\frac{\lambda+z}{W}$$
 
+**为什么要除？** 因为分子里的 $\sigma$ 是未知的：$\lambda+z=\sqrt n\,\bar D/\sigma$ 虽然有漂亮的分布，却算不出数值。把分子分母同除 $\sigma$，即用样本标准差 $s_D$ 顶替总体标准差：
+
+$$t=\frac{\sqrt n\,\bar D/\sigma}{s_D/\sigma}=\frac{\sqrt n\,\bar D}{s_D}$$
+
+这一步叫**学生化**（studentization）：除掉的是一个**估计出来的尺度**，不改变量纲、也不改变「$\bar D$ 相对自身尺度有多大」这个含义，但代价是分母也成了随机量，分布尾部比正态更厚——这就是用 $t$ 而不用 $z$ 的全部原因。若不除（直接用 $\lambda+z$），就得假定 $\sigma$ 已知，实务里做不到。
+
 **关键在这里**：对任意一组固定的 $z$、$W$，$\lambda$ 每增大一点，$t$ 就整体右移一点；所以无论临界值 $c$ 取多少，$\lambda$ 越大，落进 $\{t>c\}$ 的概率越大。记 $P_\mu(\cdot)$ 表示「真实均值为 $\mu$ 时事件发生的概率」，也就是
 
 $$P_\mu(t>c)\ \text{随}\ \lambda=\sqrt n\,\mu/\sigma\ \text{单调递增，即随}\ \mu\ \text{单调递增}.$$
