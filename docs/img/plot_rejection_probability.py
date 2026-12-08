@@ -45,12 +45,13 @@ plt.rcParams.update({
 
 df = 99                  # 自由度 n-1，取 n=100
 c = t.ppf(0.95, df)      # 单侧 5% 临界值
-lams = [0.0, -0.5, -1.0, -1.5]
-labels = [r"$\mu/\sigma=0$（$\lambda=0$）",
-          r"$\mu/\sigma=-0.05$（$\lambda=-0.5$）",
-          r"$\mu/\sigma=-0.10$（$\lambda=-1$）",
-          r"$\mu/\sigma=-0.15$（$\lambda=-1.5$）"]
-colors = ["#58a6ff", "#3fb950", "#d29922", "#f85149"]
+lams = [0.0, -0.5, -1.0, -1.5, 2.0]
+labels = [r"$\mu/\sigma=0$（原假设边界）",
+          r"$\mu/\sigma=-0.05$",
+          r"$\mu/\sigma=-0.10$",
+          r"$\mu/\sigma=-0.15$",
+          r"$\mu/\sigma=+0.20$（备择为真）"]
+colors = ["#58a6ff", "#3fb950", "#d29922", "#f85149", "#a371f7"]
 
 x = np.linspace(-6, 8, 2000)
 fig, ax = plt.subplots(figsize=(9.2, 5.2), dpi=200)
@@ -62,9 +63,10 @@ ax.axvline(c, color=BAND, lw=1.6, ls="--", zorder=2)
 for lam, lab, col in zip(lams, labels, colors):
     dens = nct.pdf(x, df, lam)
     tail = nct.sf(c, df, lam)
-    ax.plot(x, dens, color=col, lw=2.0, label=f"{lab}，拒绝概率 {tail:.1%}", zorder=3)
-    # 只给 λ=0 填拒绝域面积，避免四层重叠
-    if lam == 0.0:
+    tag = "拒绝概率" if lam <= 0 else "功效"
+    ax.plot(x, dens, color=col, lw=2.0, label=f"{lab}，{tag} {tail:.1%}", zorder=3)
+    # 只给 μ=0 与 μ>0 两条填面积，避免重叠
+    if lam in (0.0, 2.0):
         xs = x[x >= c]
         ax.fill_between(xs, nct.pdf(xs, df, lam), color=col, alpha=0.30, zorder=1)
 
@@ -76,7 +78,7 @@ ax.text(c - 0.15, 0.315, f"$c={c:.3f}$\n（单侧 5%）", ha="right", va="center
 
 ax.set_xlabel("$t$ 统计量", fontsize=11)
 ax.set_ylabel("概率密度", fontsize=11)
-ax.set_title("真实均值越负，分布越左移，落进固定拒绝域的面积越小", fontsize=12.5, pad=10)
+ax.set_title("真实均值决定分布位置；拒绝域内的面积＝该 $\\mu$ 下的拒绝概率", fontsize=12.5, pad=10)
 ax.set_xlim(-6, 8)
 ax.set_ylim(-0.04, 0.44)
 leg = ax.legend(loc="upper right", fontsize=9.2, framealpha=0.95)
