@@ -58,7 +58,7 @@ $$t = \frac{\bar{D} - \mu_0}{s_D/\sqrt{n}}$$
 
 因为 $H_0$ 是**复合假设**（含无数个 $\mu \le 0$ 的取值），得先选定一个 $\mu_0$。
 
-记非中心参数为 $\lambda=\sqrt n\,\mu/\sigma$（$\mu$ 是真实均值、$\sigma$ 是差分收益的总体标准差），记卡方根式为 $W=\sqrt{\chi^2_{n-1}/(n-1)}$。真实均值为 $\mu$ 时，标准化均值可以拆成「信号 + 噪声」：
+记**非中心参数**为 $\lambda=\sqrt n\,\mu/\sigma$——它就是「真实均值折成多少个标准误」，等价写法是 $\lambda=\mu/(\sigma/\sqrt n)$，其中 $\mu$ 是真实均值、$\sigma$ 是差分收益的总体标准差。再记**卡方根式**为 $W=\sqrt{\chi^2_{n-1}/(n-1)}$，它其实是「样本标准差相对总体标准差的比值」：由 $\dfrac{(n-1)s_D^2}{\sigma^2}\sim\chi^2_{n-1}$ 可得 $W=s_D/\sigma$，大样本下 $W\approx1$。真实均值为 $\mu$ 时，标准化均值可以拆成「信号 + 噪声」：
 
 $$\frac{\sqrt n\,\bar{D}}{\sigma}=\underbrace{\frac{\sqrt n\,\mu}{\sigma}}_{\lambda}+\underbrace{\frac{\sqrt n\,(\bar{D}-\mu)}{\sigma}}_{z},\qquad z\sim N(0,1)$$
 
