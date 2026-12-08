@@ -1,4 +1,4 @@
-"""生成 docs/img/rejection-probability.png（《夏普比率与 t 检验 t 值的关系（一）》图 1）。
+"""生成 docs/img/rejection-power.png（《夏普比率与 t 检验 t 值的关系（一）》图 1）。
 
 画的是自由度 n-1=99、单侧 5% 的拒绝域 t>c 下，非中心 t 分布随真实均值 mu 左移的情况：
 mu 越负，分布越左移，落进固定拒绝域的面积（= 拒绝概率）越小；mu=0 时恰为 5%。
@@ -88,5 +88,5 @@ ax.grid(alpha=0.55, lw=0.6)
 ax.spines[["top", "right"]].set_visible(False)
 
 fig.tight_layout()
-fig.savefig("docs/img/rejection-probability.png", bbox_inches="tight", facecolor=fig.get_facecolor())
+fig.savefig("docs/img/rejection-power.png", bbox_inches="tight", facecolor=fig.get_facecolor())
 print("saved")
