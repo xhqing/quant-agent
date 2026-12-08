@@ -76,8 +76,6 @@ $$\boxed{\,t = \sqrt{n}\,\hat{S}\,} \qquad \Longleftrightarrow \qquad \boxed{\,\
 
 ---
 
----
-
 ## 参考文献
 
 ### [1] Sharpe (1994)
