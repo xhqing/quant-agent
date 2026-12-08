@@ -80,7 +80,7 @@ $$\hat{S}_a=\frac{12.6\%}{15.87\%}\approx 0.794$$
 
 ### 2.5 与 t 统计量合流
 
-把 $\hat{S}=\hat{S}_a/\sqrt{P}$ 代入恒等式 $t=\sqrt{n}\,\hat{S}$（推导见姊妹篇 `docs/sharpe-tstat-1.md`）：
+把 $\hat{S}=\hat{S}_a/\sqrt{P}$ 代入恒等式 $t=\sqrt{n}\,\hat{S}$：
 
 $$t=\sqrt{n}\cdot\frac{\hat{S}_a}{\sqrt{P}}=\hat{S}_a\sqrt{\frac{n}{P}}=\hat{S}_a\sqrt{T}$$
 

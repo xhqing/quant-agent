@@ -1,7 +1,5 @@
 # 夏普比率与 t 检验 t 值的关系（二）：分布、显著性与实务
 
-> 承接 `docs/sharpe-tstat-1.md`（定义与核心恒等式）；本篇从分布层面接着推。
-
 ## 一、分布层面的联系：$\sqrt{n}\hat{S}$ 服从什么分布
 
 第一篇给出的是纯代数恒等式，不依赖任何分布假设；本篇回答：这个 $t$（也就是 $\sqrt{n}\hat{S}$）在统计上服从什么分布，从而能给出 p 值和置信区间。
@@ -133,8 +131,6 @@ $$\sqrt{n}\,\hat{S} > t_{1-\alpha,\,n-1} \quad \Longleftrightarrow \quad \hat{S}
 
 大样本下 $t_{1-\alpha,n-1} \approx z_{1-\alpha}$：本文用单侧，5% 对应约 1.645（若误用双侧的 1.96，同样的数据会显得更不显著）。
 
-$\alpha$ 如何理解、5% 为何是惯例、收紧 $\alpha$ 会付出什么代价，见配套篇 `docs/hypothesis-testing-basics.md`。
-
 ### 3.2 夏普比率的置信区间
 
 由 $\sqrt{n}\hat{S} \sim t_{n-1}$ 反解，中心 $1-\alpha$ 置信区间为：
@@ -194,7 +190,6 @@ $$n > \left(\frac{1.645}{\hat{S}}\right)^2$$
 
 **一句话总结**：夏普比率和 t 值是同一个东西的两种标度——t 值是把夏普按「样本量平方根」放大后的统计量，因此检验「夏普是否显著为正」等价于检验「平均差分收益的期望是否显著大于 0」，而样本量 $n$ 决定了两者之间的换算比例。显著性只说到这里；「长期稳定盈利」还需要回答路径波动与分布是否漂移，那不在 t 检验的射程内。
 
-**姊妹篇**：年化换算 $\hat{S}_a=\sqrt{P}\,\hat{S}$ 与 $t=\hat{S}_a\sqrt{T}$ 的完整推导见 `docs/sharpe-annualize.md`；$\alpha$、$\beta$ 的定义、收益分解与显著性检验见 `docs/alpha-beta.md`。
 
 ---
 
@@ -204,4 +199,3 @@ $$n > \left(\frac{1.645}{\hat{S}}\right)^2$$
 
 Lo, Andrew W. “The Statistics of Sharpe Ratios.” *Financial Analysts Journal*, 2002, 58(4): 36–52. DOI: [10.2469/faj.v58.n4.2453](https://doi.org/10.2469/faj.v58.n4.2453)。本文第 1.3 节的小样本上偏与第 2.1 节的夏普标准误（delta method）依据此文。
 
-<!-- math-vars-ok: T,alpha,beta -->

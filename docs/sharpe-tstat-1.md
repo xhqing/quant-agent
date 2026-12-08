@@ -41,8 +41,6 @@ $$\hat{S} = \frac{\bar{D}}{s_D}$$
 ## 二、核心恒等式：$t = \sqrt{n}\,\hat{S}$
 
 ### 2.1 检验什么
-> 本节只讨论检验统计量里那个常数该取哪个值；显著性水平、功效、拒绝域、p 值的通用语义见配套篇 `docs/hypothesis-testing-basics.md`，这里不再展开。
-
 
 记差分收益的总体均值为 $\mu=E[D_t]$、总体方差为 $\sigma^2=\operatorname{Var}(D_t)$（$\sigma$ 即总体标准差），考虑对「平均差分收益是否为正」做单样本 t 检验：
 
@@ -58,7 +56,7 @@ $$t = \frac{\bar{D} - \mu_0}{s_D/\sqrt{n}}$$
 
 这里的 $\mu_0$ 是**统计量里代入的一个常数**，别和总体均值 $\mu$ 混为一谈：原假设 $H_0:\ \mu \le 0$ 说的是 $\mu$，而 $\mu_0$ 要等检验方法定下来才确定取值。
 
-$H_0$ 是**复合假设**（$\mu\le0$ 有无穷多个取值），所以 $\mu_0$ 要自己选定。按边界取 $0$（即取最不利的那一点）是单侧检验的标准做法，结论与文献出处见配套篇 `docs/hypothesis-testing-basics.md` 的「复合原假设：为什么按边界值检验」一节。结论是取 $\mu_0=0$：
+$H_0$ 是**复合假设**（$\mu\le0$ 有无穷多个取值），所以 $\mu_0$ 要自己选定。**按边界取 $0$（取最不利的那一点）是单侧检验的标准做法**<sup><a href="#3-karlin-rubin-1956">[3]</a></sup>：对单调似然比族，「统计量很大就拒绝」的阈值检验是 UMP，其水平由最靠近备择的参数值（即边界）决定；本文的 $t$ 统计量正属于这种情形——$\mu$ 只经由非中心参数进入分布，边界就是 $\mu_0=0$。结论是取 $\mu_0=0$：
 
 $$t = \frac{\bar{D}}{s_D/\sqrt{n}}$$
 
@@ -87,3 +85,7 @@ Sharpe, William F. “The Sharpe Ratio.” *The Journal of Portfolio Management*
 ### [2] Goodwin (1998)
 
 Goodwin, Thomas H. “The Information Ratio.” *Financial Analysts Journal*, 1998, 54(4): 34–43. DOI: [10.2469/faj.v54.n4.2196](https://doi.org/10.2469/faj.v54.n4.2196)。本文第 1.1 节「夏普比是信息比率的特例、信息比率是更一般的度量」的说法依据此文。
+
+### [3] Karlin & Rubin (1956)
+
+Karlin, Samuel, and Herman Rubin. “Distributions Possessing a Monotone Likelihood Ratio.” *Journal of the American Statistical Association*, 1956, 51(276): 637–643. DOI: [10.1080/01621459.1956.10501355](https://doi.org/10.1080/01621459.1956.10501355)。单侧 UMP 阈值检验与「水平由边界决定」的依据；UMP 与最不利配置的系统论述另见 Lehmann & Romano, *Testing Statistical Hypotheses*（3rd ed., Springer, 2005）第 3 章。
