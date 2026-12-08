@@ -74,8 +74,6 @@ $$\boxed{\,t = \sqrt{n}\,\hat{S}\,} \qquad \Longleftrightarrow \qquad \boxed{\,\
 
 ---
 
-**续篇**：分布层面的推导、夏普标准误、显著性与实务注意事项见 `docs/sharpe-tstat-2.md`。
-
 ## 参考文献
 
 ### [1] Sharpe (1994)
