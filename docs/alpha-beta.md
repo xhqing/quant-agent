@@ -111,7 +111,7 @@ $$\frac{\hat\alpha P}{SE(\hat\alpha)\,\sqrt P}=\sqrt P\cdot\frac{\hat\alpha}{SE(
 
 三者的提问方式不同：**夏普比问「每单位波动赚多少」，信息比率问「每单位跟踪误差赚多少」，$\alpha$ 问「扣掉市场该给的那份，还多赚多少」**。
 
-上表按行业惯例区分名称。姊妹篇 `docs/sharpe-tstat.md` 沿用 Sharpe 原文的用法，不论基准取什么都称夏普比——两处的数值定义相同，只是命名口径不同。
+上表按行业惯例区分名称。姊妹篇 `docs/sharpe-tstat-1.md` 沿用 Sharpe 原文的用法，不论基准取什么都称夏普比——两处的数值定义相同，只是命名口径不同。
 
 ---
 
@@ -138,4 +138,4 @@ Sharpe, William F. “Capital Asset Prices: A Theory of Market Equilibrium under
 
 Jensen, Michael C. “The Performance of Mutual Funds in the Period 1945–1964.” *The Journal of Finance*, 1968, 23(2): 389–416. DOI: [10.1111/j.1540-6261.1968.tb00815.x](https://doi.org/10.1111/j.1540-6261.1968.tb00815.x)。以回归截距 $\alpha$ 评价基金业绩的做法出自此文。
 
-**姊妹篇**：夏普比与 $t$ 值的完整推导见 `docs/sharpe-tstat.md`，年化换算见 `docs/sharpe-annualize.md`。
+**姊妹篇**：定义与恒等式见 `docs/sharpe-tstat-1.md`，分布与显著性见 `docs/sharpe-tstat-2.md`，年化换算见 `docs/sharpe-annualize.md`。
